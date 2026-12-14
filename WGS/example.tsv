@@ -1,0 +1,5 @@
+SYMBOL	Location	Allele	Feature
+DEMO	mock:1	A	transcript1
+DEMO	mock:1	A	transcript2
+DEMO	mock:2	C	transcript1
+OTHER	mock:3	T	transcript3
