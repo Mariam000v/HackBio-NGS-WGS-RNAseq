@@ -1,6 +1,8 @@
 # Bash and Linux
 
-Sequence files were examined using Linux command-line tools. A Conda environment was then configured for the sequencing analyses.
+Two introductory exercises were completed before the sequencing projects.
 
-- [Bash basics](Hackbio_stage0_script1.sh) — downloading files, searching for gene names and reading sequence records.
-- [Software setup](hackbio_stage0_script2.sh) — installing bioinformatics tools with Conda.
+- [Sequence files](sequence_files.sh) — download FASTA and GenBank files, check a short sequence pattern and extract gene names. Run in a fresh folder with Bash and wget.
+- [Software setup](setup_tools.sh) — create a Conda environment for bioinformatics tools. Conda must already be installed.
+
+The pattern check is a shell scripting exercise only.
