@@ -1,0 +1,8 @@
+##fileformat=VCFv4.2
+##contig=<ID=mock,length=100>
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	A	B
+mock	1	.	A	G	.	PASS	.	GT	0/1	1|0
+mock	2	.	T	C	.	PASS	.	GT	./.	1/1
+mock	3	.	G	T	.	PASS	.	GT	0/1	0/0
+mock	4	.	C	A,G	.	PASS	.	GT	0/1	0/2
