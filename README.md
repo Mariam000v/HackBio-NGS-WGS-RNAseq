@@ -1,34 +1,13 @@
-#HackBio NGS Internship 2025 – Summary
+# HackBio NGS internship · 2025
 
-Completed hands-on training in NGS data analysis across three stages, culminating in a research-focused final project.
+I used Bash and R to work with sequencing data, from read quality checks and alignment to variant annotation and gene expression analysis.
 
-Internship Stages & Skills
+| Project | Focus |
+| --- | --- |
+| [Whole-genome sequencing](WGS/) | Read processing, alignment, variant calling and annotation |
+| [RNA-seq analysis](Stage%202%20RNA-seq/) | Differential expression, heatmaps and volcano plots |
+| [Linux and Bash](Stage%200/) | File handling and scripting |
 
-Stage 0 – Linux & Bash Fundamentals
+## Research project
 
-- Command-line proficiency, file handling, text parsing, terminal management
-- Conda environment setup and installation of bioinformatics tools
-
-Stage 1 – Whole-Genome Sequencing (WGS)
-
-- QC, alignment, variant calling, and annotation
-- Interpretation of pathogenic variants using ClinVar and other databases
-
-Stage 2 – RNA-seq Analysis
-
-- QC, trimming, alignment, gene counting
-- Differential expression analysis with DESeq2
-- Functional enrichment (GO, KEGG) and data visualization
-
-Final Project – lncRNAs as Biomarkers for Cancer Immunotherapy
-
-- Upstream processing, alignment, and annotation in Bash
-- Differential expression analysis using DESeq2
-- Co-authored team manuscript
-
-Overall Skills Gained
-
-- Linux command-line & Bash scripting
-- NGS workflows: WGS & RNA-seq
-- Variant analysis, differential expression, functional enrichment
-- Bioinformatics software management and collaborative research
+My final project focused on RNA-seq alignment for a collaborative study of long non-coding RNAs and liver cancer immunotherapy. The [standalone project](https://github.com/Mariam000v/HCC-lncRNA-Immunotherapy) includes the alignment workflow, figures and preprint.
