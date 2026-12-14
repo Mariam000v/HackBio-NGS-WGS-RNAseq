@@ -24,5 +24,3 @@ for sample in "$@"; do
 done
 gatk CombineGVCFs -R "$REF" "${inputs[@]}" -O "$out/combined.g.vcf.gz"
 gatk GenotypeGVCFs -R "$REF" -V "$out/combined.g.vcf.gz" -O "$out/joint.vcf.gz"
-bcftools query -f '%CHROM\t%POS\t%REF\t%ALT[\t%SAMPLE=%GT:%DP:%GQ:%AD]\n' \
-    "$out/joint.vcf.gz" > "$out/genotypes.tsv"
