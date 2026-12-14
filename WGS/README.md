@@ -1,36 +1,23 @@
-# Whole-genome sequencing | From reads to variant annotations
+# Whole-genome sequencing and variant analysis
 
-[Internship overview](../README.md) · [Workflow](workflow.md) · [Annotation summary script](scripts/summarize_vep.py)
+[Workflow](workflow.md) · [Read QC](scripts/qc.sh) · [Alignment](scripts/bwa_samtools_align.sh) · [Genotype comparison](scripts/compare_gt.py)
 
-I used Bash to process paired-end reads and R to explore variant annotations. This project covers the steps from raw sequencing data to a table of predicted consequences.
+I used paired-end WGS reads to practice alignment to GRCh38, interval-specific variant calling and consequence annotation. I used Bash for read processing and R to explore Ensembl VEP output. The Python examples below were added during review.
 
-| Stage | Tools | Output |
-| --- | --- | --- |
-| Read quality and trimming | FastQC, fastp, MultiQC | Quality reports and paired reads |
-| Alignment to GRCh38 | BWA-MEM, SAMtools | Sorted and indexed BAM files |
-| Variant calling | GATK | Per-sample GVCFs and a joint VCF |
-| Annotation | Ensembl VEP, R | Transcript-level consequences |
+## Two checks before interpreting results
 
-## Reading an annotation table
+- **Compare alleles within genotypes.** Two samples can have records at the same position even when one is reference or uncalled. The comparison script counts shared alternate alleles at the same record and lists incomplete comparisons separately.
+- **Separate variants from transcript annotations.** One allele can affect multiple transcripts. Grouping by location and allele within an export helps reveal repeated annotations. Clinical labels require separate review.
 
-A single allele can affect several transcripts. For example, if one allele has three transcript annotations, counting rows gives three even though the table describes one allele at that location. A separate question is whether any sample carries it, which requires genotype data.
+## Try the synthetic examples
 
-The Python example below complements the original R exercise. It counts records and distinct location–allele pairs for a user-selected gene. This grouping is a descriptive check for a single export. It does not normalize variants or classify clinical significance.
-
-## Try the example
-
-Run this from the WGS directory with Python 3. The example uses synthetic records and requires no external packages.
+Run from this folder with Python 3. No additional packages are required.
 
 ```bash
+python3 scripts/compare_gt.py example.vcf A B
 python3 scripts/summarize_vep.py example.tsv DEMO
 ```
 
-Expected output for the synthetic example:
+The example VCF includes one shared alternate allele, one incomplete comparison, one alternate call in A only and a multiallelic site where the samples carry different alleles. The example annotation table contains three rows for two location–allele pairs. Both examples are synthetic.
 
-```text
-Gene: DEMO
-Annotation rows: 3
-Location-allele pairs: 2
-```
-
-To analyze a local tab-separated export, replace the example filename and gene symbol. The script expects columns named `SYMBOL`, `Location` and `Allele`.
+The comparison describes genotype calls only. It does not evaluate read support, establish inheritance or classify clinical significance.
