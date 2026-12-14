@@ -1,14 +1,21 @@
-# CFTR workflow
+# CFTR analysis workflow
 
 [Project overview](README.md)
 
-| Step | What I did |
+## Internship methods
+
+| Stage | Procedure |
 | --- | --- |
-| [Read QC](scripts/fastp_multiqc_qc.sh) | Inspected reads with FastQC, trimmed paired reads with fastp and summarized reports with MultiQC. |
-| [Alignment](scripts/bwa_samtools_align.sh) | Used BBTools to synchronize pairs, aligned them with BWA-MEM and sorted and indexed BAM files with SAMtools. |
-| [Variant calling](scripts/call_cftr.sh) | Added read groups, marked duplicates, recalibrated base qualities and ran GATK HaplotypeCaller on the CFTR interval. I combined the GVCFs and jointly genotyped the samples. |
-| [Annotation](scripts/review_cftr.R) | Annotated the joint VCF in Ensembl VEP and reviewed CFTR transcript consequences in R. |
-| [Genotype review](scripts/compare_gt.py) | Replaced the original site intersection with a comparison of called alternate alleles within each joint record. |
+| [Quality control](scripts/fastp_multiqc_qc.sh) | Paired reads were assessed with FastQC, trimmed with fastp and summarized with MultiQC. |
+| [Alignment](scripts/bwa_samtools_align.sh) | Read pairs were synchronized with BBTools and aligned to GRCh38 with BWA-MEM. BAM files were sorted and indexed with SAMtools. |
+| [Variant calling](scripts/call_cftr.sh) | Read groups were assigned, duplicates marked and base quality scores recalibrated. GATK HaplotypeCaller was run in GVCF mode over chr7:117480025–117668665. The GVCFs were combined and jointly genotyped. |
+| [Annotation](scripts/review_cftr.R) | VEP annotations were filtered for CFTR in R. |
+
+## Subsequent review
+
+The [genotype comparison](scripts/compare_gt.py) evaluates alternate alleles within each joint VCF record. Missing genotypes are reported separately. Optional depth (DP) and genotype quality (GQ) thresholds apply to both samples. These checks evaluate sensitivity to filtering and do not determine clinical significance.
+
+VEP transcript rows are grouped by location and allele. Mixed classification labels are retained for review. Missing protein annotations and phenotype flags cannot establish the absence of a disease association.
 
 ## Running the revised code
 
@@ -29,6 +36,8 @@ bash scripts/fastp_multiqc_qc.sh "$first" "$second"
 bash scripts/bwa_samtools_align.sh "$first" "$second"
 bash scripts/call_cftr.sh "$first" "$second"
 python3 scripts/compare_gt.py "$WORK/vcf/joint.vcf.gz" "$first" "$second"
+# Illustrative sensitivity check only
+python3 scripts/compare_gt.py "$WORK/vcf/joint.vcf.gz" "$first" "$second" --min-dp 10 --min-gq 20
 ```
 
 For annotation, use a local Ensembl VEP tabular export with gene symbols, transcript IDs and clinical significance fields. Request HGVS annotations if protein names are needed. The R script requires dplyr.
@@ -37,6 +46,6 @@ For annotation, use a local Ensembl VEP tabular export with gene symbols, transc
 Rscript scripts/review_cftr.R "$WORK/vep.tsv" "$WORK/annotation"
 ```
 
-The comparison counts records before quality filtering. Review depth, allele support and genotype quality before interpreting a difference. A missing call remains unknown. Confirm coverage with the BAMs or gVCFs for sites absent from the joint VCF.
+The default comparison counts all records without applying site-level filters. Review depth, allele support and genotype quality before interpreting a difference. A missing call remains unknown. Confirm coverage with the BAMs or gVCFs for sites absent from the joint VCF.
 
 The original study used separate SAM and BAM files. The revision streams alignment into sorting and combines the sample-specific repair commands. The revised pipeline has not been rerun from raw reads.

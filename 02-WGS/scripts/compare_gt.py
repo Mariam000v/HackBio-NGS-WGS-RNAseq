@@ -15,7 +15,7 @@ def alleles(value, limit):
     return calls - {0}
 
 
-def compare(path, a, b):
+def compare(path, a, b, min_dp=0, min_gq=0):
     if a == b:
         raise ValueError("Select distinct samples")
     counts = Counter()
@@ -30,10 +30,14 @@ def compare(path, a, b):
                 continue
             if indices is None:
                 raise ValueError("Missing VCF header")
-            gt = row[8].split(":").index("GT")
-            x, y = [alleles(row[i].split(":")[gt], len(row[4].split(","))) for i in indices]
+            keys = row[8].split(":")
+            calls = [dict(zip(keys, row[i].split(":"))) for i in indices]
+            x, y = [alleles(call.get("GT", "."), len(row[4].split(","))) for call in calls]
             if x is None or y is None:
                 label = "incomplete"
+            elif any(cutoff > 0 and (call.get(key, ".") == "." or int(call[key]) < cutoff)
+                     for call in calls for key, cutoff in (("DP", min_dp), ("GQ", min_gq))):
+                label = "below threshold or quality unknown"
             elif x & y:
                 label = "shared ALT"
             elif x and y:
@@ -52,6 +56,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("vcf", "first", "second"):
         parser.add_argument(field)
+    parser.add_argument("--min-dp", type=int, default=0, help="Minimum depth in each sample")
+    parser.add_argument("--min-gq", type=int, default=0, help="Minimum genotype quality in each sample")
     args = parser.parse_args()
-    for label, number in sorted(compare(args.vcf, args.first, args.second).items()):
+    if min(args.min_dp, args.min_gq) < 0:
+        parser.error("Thresholds must be nonnegative")
+    for label, number in sorted(compare(args.vcf, args.first, args.second, args.min_dp, args.min_gq).items()):
         print(label, number, sep="\t")

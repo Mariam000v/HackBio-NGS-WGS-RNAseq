@@ -1,15 +1,19 @@
-# Investigating CFTR variants using whole-genome sequencing
+# CFTR variant analysis in suspected cystic fibrosis
 
-**Which CFTR variants could help explain suspected cystic fibrosis, and which alternate alleles were shared between the two samples?**
+## Research question
 
-I worked with paired-end sequencing reads provided during my HackBio internship. I aligned the reads to GRCh38 and used GATK to call variants in the CFTR region. I then explored their predicted effects in R using Ensembl VEP annotations.
+Which variants in the CFTR region were detected by whole-genome sequencing, and what could the two samples establish about inheritance?
 
-## What I could conclude
+## Methods
 
-I could compare called alleles and identify candidates for review. The available evidence was insufficient to establish a disease-causing combination or confirm how the variants were inherited.
+Paired-end reads were aligned to GRCh38 with BWA-MEM. Variant calling was restricted to the CFTR interval on chromosome 7. The samples were jointly genotyped with GATK, and predicted transcript consequences were annotated with Ensembl VEP and reviewed in R.
 
-A key part of the review was matching each annotation to the genotype calls. A position listed in both files can have different genotypes, and a single allele can appear in several transcript rows.
+## Findings and limitations
 
-[Workflow and commands](workflow.md) · [Scripts](scripts/)
+Candidate variants were identified, but the available evidence was insufficient to establish a disease-causing combination or determine parental origin. Interpretation was limited by incomplete genotype calls and uneven read support.
 
-The scripts are revised versions of the internship analysis. The genotype comparison was added during review. Sample data and individual results are kept out of this folder.
+During review, alternate alleles were compared directly across samples. Transcript annotations were grouped by location and allele to avoid counting the same change multiple times.
+
+[Workflow and commands](workflow.md) · [Analysis scripts](scripts/)
+
+The scripts were revised after the internship. Sample-level files are excluded from this folder.

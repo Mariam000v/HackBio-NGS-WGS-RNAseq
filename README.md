@@ -1,8 +1,8 @@
 # HackBio NGS Internship · 2025
 
-I started with Bash and then used it to work with DNA and RNA sequencing data. These are the four parts of my internship.
+The internship covered Linux, whole-genome sequencing (WGS) and RNA sequencing (RNA-seq). A collaborative study of liver cancer immunotherapy was completed as the final project.
 
-| Project | What I worked on |
+| Project | Focus |
 | --- | --- |
 | [01 · Bash](01-Bash/) | Working with sequence files and setting up a Conda environment |
 | [02 · Whole-genome sequencing](02-WGS/) | Calling and annotating variants in the CFTR region |
