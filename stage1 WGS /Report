@@ -1,7 +1,0 @@
-WGS | Revised interpretation
-
-The original report counted transcript annotations as distinct variants. The same allele can generate several annotation rows, and text matches in mixed classification labels do not establish pathogenicity.
-
-Compare called alternate alleles within a joint VCF. A site shared by two sample exports may have a missing or reference genotype. Review call quality and supporting reads separately before making any inference about inheritance.
-
-See WGS/README.md for the current project overview and synthetic examples.

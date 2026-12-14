@@ -1,11 +1,10 @@
-# HackBio NGS | WGS and RNA-seq
+# HackBio NGS Internship · 2025
 
-I used Bash and R to process sequencing reads and explore genetic variation and gene expression during the 2025 HackBio internship.
+I started with Bash and then used it to work with DNA and RNA sequencing data. These are the four parts of my internship.
 
-| Project | Focus |
+| Project | What I worked on |
 | --- | --- |
-| [Whole-genome sequencing](WGS/) | Read QC, alignment, targeted variant calling and annotation |
-| [RNA-seq](Stage%202%20RNA-seq/) | Differential expression, heatmaps and volcano plots |
-| [Bash fundamentals](Stage%200/) | File handling and scripting |
-
-The [HCC immunotherapy project](https://github.com/Mariam000v/HCC-lncRNA-Immunotherapy) has its own repository with the preprint, figures and STAR alignment workflow.
+| [01 · Bash](01-Bash/) | Working with sequence files and setting up a Conda environment |
+| [02 · Whole-genome sequencing](02-WGS/) | Calling and annotating variants in the CFTR region |
+| [03 · RNA-seq](03-RNA-seq/) | Comparing gene expression in microglia from people with bipolar II disorder and healthy controls |
+| [04 · Final project](04-Final-Project/) | Aligning RNA-seq reads for a study of liver cancer immunotherapy |
