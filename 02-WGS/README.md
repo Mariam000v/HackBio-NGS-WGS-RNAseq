@@ -1,18 +1,15 @@
-# Whole-genome sequencing and CFTR
+# Investigating CFTR variants using whole-genome sequencing
 
-I used whole-genome sequencing reads to practice calling variants in the CFTR region. I aligned the reads to GRCh38 with BWA-MEM, called variants with GATK and explored Ensembl VEP annotations in R.
+**Which CFTR variants could help explain suspected cystic fibrosis, and which alternate alleles were shared between the two samples?**
 
-One thing I learned was how easy it is to count the same variant more than once. A single allele can appear in several rows because VEP reports its effect on different transcripts.
+I worked with paired-end sequencing reads provided during my HackBio internship. I aligned the reads to GRCh38 and used GATK to call variants in the CFTR region. I then explored their predicted effects in R using Ensembl VEP annotations.
 
-[Workflow](workflow.md) · [Read QC](scripts/qc.sh) · [Alignment](scripts/bwa_samtools_align.sh)
+## What I could conclude
 
-## Small examples
+I could compare called alleles and identify candidates for review. The available evidence was insufficient to establish a disease-causing combination or confirm how the variants were inherited.
 
-I added two Python examples when reviewing the project. Both use synthetic data. Run them from this folder with Python 3.
+A key part of the review was matching each annotation to the genotype calls. A position listed in both files can have different genotypes, and a single allele can appear in several transcript rows.
 
-```bash
-python3 scripts/compare_gt.py example.vcf A B
-python3 scripts/summarize_vep.py example.tsv DEMO
-```
+[Workflow and commands](workflow.md) · [Scripts](scripts/)
 
-The [first](scripts/compare_gt.py) compares alternate alleles and keeps missing genotypes separate. The [second](scripts/summarize_vep.py) shows how three annotation rows can describe two location–allele pairs.
+The scripts are revised versions of the internship analysis. The genotype comparison was added during review. Sample data and individual results are kept out of this folder.
